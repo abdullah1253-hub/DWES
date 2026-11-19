@@ -1,0 +1,12 @@
+id,nombre,nivel,dia,hora,duracion_minutos,monitor_id
+1,Spinning,intermedio,lunes,19:00,45,1
+2,Yoga suave,iniciación,lunes,09:30,60,3
+3,Entrenamiento funcional,avanzado,martes,18:00,50,2
+4,Natación técnica,intermedio,martes,07:30,90,4
+5,Pilates,iniciación,miércoles,17:00,55,3
+6,Spinning,avanzado,miércoles,20:00,60,1
+7,Fuerza básica,iniciación,jueves,10:00,45,2
+8,Aquagym,iniciación,jueves,11:30,45,4
+9,Yoga dinámico,intermedio,viernes,18:30,75,3
+10,Circuito HIIT,avanzado,viernes,08:00,30,2
+11,Natación libre guiada,avanzado,lunes,07:00,120,4

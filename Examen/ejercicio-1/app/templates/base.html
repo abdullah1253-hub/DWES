@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Comparador de móviles{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Comparador de móviles</h1>
+    <nav>
+      <a href="{{ url_for('listado') }}">Catálogo</a>
+      <a href="{{ url_for('comparador') }}">Comparador</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if movil in session.get("lista", []) %}  
+    <aside class="flotante">
+      <h3>Comparando</h3>
+      <ul>
+        {% for movil in session.get("lista", []) %}
+        <li>{{movil}}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('comparador') }}">Ver comparación →</a>
+    </aside>
+  {% endif %}
+</body>
+</html>

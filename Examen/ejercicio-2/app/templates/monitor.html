@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ monitor.nombre }} {{ monitor.apellidos }} · Gimnasio Vértice{% endblock %}
+
+{% block content %}
+  <section class="tarjeta">
+    <h2>{{ monitor.nombre }} {{ monitor.apellidos }}</h2>
+    <p>{{ monitor.especialidad }}</p>
+
+    <h3>Sus actividades</h3>
+    {% if actividades %}
+      <table>
+        <tr>
+          <th>Actividad</th>
+          <th>Día</th>
+          <th>Hora</th>
+          <th>Duración</th>
+        </tr>
+        {% for actividad in actividades %}
+          <tr>
+            <td><a href="{{ url_for('detalle_actividad', actividad_id=actividad.id) }}">{{ actividad.nombre }}</a></td>
+            <td>{{ actividad.dia | capitalize }}</td>
+            <td>{{ actividad.hora }}</td>
+            <td>{{ actividad.duracion_minutos }} min</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="aviso">Este monitor no tiene actividades asignadas.</p>
+    {% endif %}
+    <p><a href="{{ url_for('listado_monitores') }}">← Volver a los monitores</a></p>
+  </section>
+{% endblock %}

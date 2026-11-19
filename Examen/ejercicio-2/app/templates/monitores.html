@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Monitores · Gimnasio Vértice{% endblock %}
+
+{% block content %}
+  <section class="tarjeta">
+    <h2>Monitores</h2>
+    <table>
+      <tr>
+        <th>Nombre</th>
+        <th>Especialidad</th>
+      </tr>
+      {% for monitor in monitores %}
+        <tr>
+          <td><a href="{{ url_for('detalle_monitor', monitor_id=monitor.id) }}">{{ monitor.nombre }} {{ monitor.apellidos }}</a></td>
+          <td>{{ monitor.especialidad }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </section>
+{% endblock %}

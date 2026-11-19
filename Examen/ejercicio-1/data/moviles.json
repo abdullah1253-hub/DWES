@@ -1,0 +1,14 @@
+[
+  {"nombre": "Astra A12", "precio": 199, "pantalla": 6.5, "ram": 4, "almacenamiento": 128, "bateria": 5000, "camara": 50, "es_5g": false},
+  {"nombre": "Astra A54 Pro", "precio": 429, "pantalla": 6.6, "ram": 8, "almacenamiento": 256, "bateria": 5000, "camara": 64, "es_5g": true},
+  {"nombre": "Astra Ultra X", "precio": 1199, "pantalla": 6.8, "ram": 12, "almacenamiento": 512, "bateria": 5000, "camara": 200, "es_5g": true},
+  {"nombre": "Bryo Lite 3", "precio": 149, "pantalla": 6.1, "ram": 3, "almacenamiento": 64, "bateria": 4000, "camara": 13, "es_5g": false},
+  {"nombre": "Bryo Note 9", "precio": 319, "pantalla": 6.7, "ram": 6, "almacenamiento": 128, "bateria": 5500, "camara": 48, "es_5g": true},
+  {"nombre": "Kumo K1", "precio": 259, "pantalla": 6.4, "ram": 6, "almacenamiento": 128, "bateria": 4500, "camara": 48, "es_5g": false},
+  {"nombre": "Kumo K5 Max", "precio": 699, "pantalla": 6.9, "ram": 12, "almacenamiento": 256, "bateria": 6000, "camara": 108, "es_5g": true},
+  {"nombre": "Nexo Mini", "precio": 549, "pantalla": 5.8, "ram": 8, "almacenamiento": 128, "bateria": 3800, "camara": 50, "es_5g": true},
+  {"nombre": "Nexo Pro 15", "precio": 1099, "pantalla": 6.3, "ram": 8, "almacenamiento": 256, "bateria": 4300, "camara": 48, "es_5g": true},
+  {"nombre": "Orbit Go", "precio": 129, "pantalla": 6.0, "ram": 2, "almacenamiento": 32, "bateria": 3500, "camara": 8, "es_5g": false},
+  {"nombre": "Orbit Edge 40", "precio": 479, "pantalla": 6.6, "ram": 8, "almacenamiento": 256, "bateria": 4800, "camara": 64, "es_5g": true},
+  {"nombre": "Vela Fold Z", "precio": 1799, "pantalla": 7.6, "ram": 12, "almacenamiento": 512, "bateria": 4400, "camara": 50, "es_5g": true}
+]

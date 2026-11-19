@@ -1,0 +1,143 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+/* La cabecera se alinea con el ancho de <main> (1000px). */
+header {
+  background: #1e3a5f;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  padding: 1rem max(1rem, calc((100% - 1000px) / 2 + 1rem));
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+nav a:hover { background: rgba(255, 255, 255, 0.28); }
+
+@media (max-width: 560px) {
+  nav { width: 100%; }
+  nav a { flex: 1; text-align: center; }
+}
+
+main {
+  max-width: 1000px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.tarjeta {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #e4e7eb;
+  text-align: left;
+}
+
+th { background: #eef2f6; }
+
+.error {
+  background: #fde2e1;
+  color: #8a1c1c;
+  border-left: 4px solid #c0392b;
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+}
+
+.aviso { color: #52606d; font-style: italic; }
+
+label { display: inline-block; margin: 0.25rem 1rem 0.25rem 0; }
+
+input, select, button { font: inherit; padding: 0.3rem 0.5rem; }
+
+button {
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.secundario { background: #8a1c1c; }
+
+.si { color: #1b7a3a; font-weight: 600; }
+.no { color: #9aa5b1; }
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.movil {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.movil h3 { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.movil .precio { margin: 0 0 0.5rem; font-weight: 700; color: #1e3a5f; }
+.movil ul { margin: 0 0 0.8rem; padding-left: 1.1rem; font-size: 0.9rem; flex: 1; }
+
+/* Ventana flotante del comparador: fija abajo a la derecha en todas las páginas. */
+.flotante {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 260px;
+  background: #fff;
+  border-radius: 10px;
+  border-top: 4px solid #1e3a5f;
+  padding: 0.7rem 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.flotante h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.flotante ul { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+
+.flotante li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+.flotante a { color: #1e3a5f; font-weight: 600; }

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ actividad.nombre }} · Gimnasio Vértice{% endblock %}
+
+{% block content %}
+  <section class="tarjeta">
+    <h2>{{ actividad.nombre }}</h2>
+    <table>
+      <tr><th>Nivel</th><td>{{ actividad.nivel | capitalize }}</td></tr>
+      <tr><th>Día y hora</th><td>{{ actividad.dia | capitalize }}, {{ actividad.hora }}</td></tr>
+      <tr><th>Duración</th><td>{{ actividad.duracion_minutos }} min</td></tr>
+      <tr>
+        <th>Monitor</th>
+        <td><a href="{{ url_for('detalle_monitor', monitor_id=monitor.id) }}">{{ monitor.nombre }} {{ monitor.apellidos }}</a></td>
+      </tr>
+    </table>
+    <p><a href="{{ url_for('listado_actividades') }}">← Volver a las actividades</a></p>
+  </section>
+{% endblock %}

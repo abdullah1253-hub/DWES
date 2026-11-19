@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Comparador · Comparador de móviles{% endblock %}
+
+{% block content %}
+  <section class="tarjeta">
+    <h2>Comparador</h2>
+    {% if moviles %}
+      <table>
+        <tr>
+          <th></th>
+          {% for movil in moviles %}
+            <th>{{ movil.nombre }}</th>
+          {% endfor %}
+        </tr>
+        <tr>
+          <th>Precio</th>
+          {% for movil in moviles %}<td>{{ movil.precio }} €</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>Pantalla</th>
+          {% for movil in moviles %}<td>{{ movil.pantalla }}"</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>RAM</th>
+          {% for movil in moviles %}<td>{{ movil.ram }} GB</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>Almacenamiento</th>
+          {% for movil in moviles %}<td>{{ movil.almacenamiento }} GB</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>Batería</th>
+          {% for movil in moviles %}<td>{{ movil.bateria }} mAh</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>Cámara</th>
+          {% for movil in moviles %}<td>{{ movil.camara }} MP</td>{% endfor %}
+        </tr>
+        <tr>
+          <th>5G</th>
+          {% for movil in moviles %}
+            <td>{% if movil.es_5g %}<span class="si">Sí</span>{% else %}<span class="no">No</span>{% endif %}</td>
+          {% endfor %}
+        </tr>
+      </table>
+    {% else %}
+      <p class="aviso">El comparador está vacío. Añade móviles desde el catálogo.</p>
+    {% endif %}
+  </section>
+{% endblock %}

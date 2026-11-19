@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo · Comparador de móviles{% endblock %}
+
+{% block content %}
+  <h2>Catálogo</h2>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <div class="tarjetas">
+    {% for movil in moviles %}
+      <article class="movil">
+        <h3>{{ movil.nombre }}</h3>
+        <p class="precio">{{ movil.precio }} €</p>
+        <ul>
+          <li>Pantalla: {{ movil.pantalla }}"</li>
+          <li>RAM: {{ movil.ram }} GB</li>
+          <li>Almacenamiento: {{ movil.almacenamiento }} GB</li>
+          <li>Batería: {{ movil.bateria }} mAh</li>
+          <li>Cámara: {{ movil.camara }} MP</li>
+          <li>5G: {% if movil.es_5g %}<span class="si">Sí</span>{% else %}<span class="no">No</span>{% endif %}</li>
+        </ul>
+
+        <form method="post" action = "/">
+          {% if movil.nombre in session.get("lista", []) %}
+          <button class="secundario" name="movil" value="{{movil.nombre}}"  type="submit">
+            Quitar del comparador
+            </button>
+          {% else %}
+          <button name="movil" value="{{movil.nombre}}"  type="submit">
+            Añadir al comparador
+            </button>
+          {% endif %}
+          
+          </button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}
