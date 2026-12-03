@@ -1,0 +1,63 @@
+Examen DWES · Formularios, sesiones y capas
+Instrucciones Ejercicio 1 Ejercicio 2
+Descargar proyecto (.zip)
+Ver la demo ↗
+Ejercicio 2 · Aplicación de gimnasio
+El Gimnasio Vértice tiene una web que funciona, pero todo está en app/main.py: lectura de los CSV, lógica y rutas mezclados, y diccionarios por todas partes. Tienes que reorganizarla en capas con clases para los datos y dos blueprints.
+
+Estructura inicial del proyecto
+Fichero	Contiene
+data/monitores.csv	Los monitores: id, nombre, apellidos y especialidad.
+data/actividades.csv	Las actividades: id, nombre, nivel, dia, hora, duracion_minutos y monitor_id (el monitor que la imparte).
+app/main.py	Toda la aplicación. Las funciones leer_actividades() y leer_monitores() ya leen los CSV: no hay que escribir código de lectura.
+app/templates/	Todas las plantillas hechas y maquetadas.
+Para ver los CSV como una tabla, pega su contenido en el visor de CSV de W3Schools.
+
+Los datos
+Un monitor imparte varias actividades, y cada actividad la imparte un solo monitor. En los CSV, esa relación está en la columna monitor_id de cada actividad.
+
+┌────────────────┐               ┌────────────────────┐
+│    Monitor     │ 1   imparte N │     Actividad      │
+├────────────────┤───────────────├────────────────────┤
+│ id             │               │ id                 │
+│ nombre         │               │ nombre             │
+│ apellidos      │               │ nivel              │
+│ especialidad   │               │ dia                │
+└────────────────┘               │ hora               │
+         ▲                       │ duracion_minutos   │
+         └───────────────────────│ monitor_id         │
+                                 └────────────────────┘
+Qué hace la aplicación
+app/main.py tiene dos listados y dos detalles:
+
+Ruta	Función	Qué muestra
+/	inicio	Redirige al listado de actividades.
+/actividades	listado_actividades	Todas las actividades. Con ?nivel= se filtran por nivel.
+/actividades/<id>	detalle_actividad	Una actividad y el monitor que la imparte.
+/monitores	listado_monitores	Todos los monitores.
+/monitores/<id>	detalle_monitor	Un monitor y sus actividades.
+Normas del ejercicio
+Se pide implementar una correcta arquitectura por capas con separación clara de responsabilidades.
+
+Modelos: siempre con clases, normales o con @dataclass.
+Repositorios y servicios: con clases o con funciones, a tu elección. Debes ser coherente y usar el mismo estilo en ambas capas.
+Sí o sí, devuelven objetos de los modelos, NO diccionarios.
+Si se hacen empleando clases, se debe hacer empleando la composición.
+Imports absolutos, desde el paquete app.
+Items evaluables (Total - 4 puntos)
+La web tiene que comportarse igual que la demo.
+
+[1,5 puntos] · Modelos
+Se debe implementar todo con objetos.
+Implementar un método para los monitores que se llame nombre_completo y que devuelva en formato texto la concatenación de nombre y apellidos.
+Además, los monitores deben comportarse así:
+Al imprimir un monitor con print(monitor) se muestra su nombre completo, la especialidad entre paréntesis y el número de actividades. Ejemplo: Lucía Ferreiro Castro (Ciclo indoor) · 2 actividades.
+Al comparar dos monitores con ==, son iguales si los dos son de la clase Monitor y tienen el mismo id.
+[0,75 puntos] · Repositorios
+[0,75 puntos] · Servicios
+[1 punto] · Blueprints
+Dos blueprints
+
+Blueprint	Prefijo
+actividades	/actividades
+monitores	/monitores

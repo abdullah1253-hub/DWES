@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div>
+        {{ pregunta.texto }}
+    </div>
+
+    <div>
+        <form action="{{ url_for('pregunta', numero=numero) }}" method = "post">
+        {% for opcion in pregunta.opciones %}
+            {% if "respuestas" in session and opcion == session.get("respuestas") %}
+            <input name = "opcion" value="{{ opcion }}" type="radio" checked>
+            {% else %}
+            <input name = "opcion" value="{{ opcion }}" type="radio">
+            {% endif %}
+            {{ opcion }}
+        {% endfor %}
+        <button type="submit">Siguiente</button>
+        </form>
+    </div>
+
+</body>
+</html>

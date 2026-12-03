@@ -1,0 +1,30 @@
+Examen DWES · Formularios, sesiones y capas
+Instrucciones Ejercicio 1 Ejercicio 2
+Descargar proyecto (.zip)
+Ver la demo ↗
+Ejercicio 1 · Comparador de móviles
+Una tienda quiere un comparador. El cliente añade y quita móviles desde el catálogo, ve en todo momento una ventana flotante con los que lleva y, cuando quiere, los compara lado a lado. (Máximo de 4 móviles a comparar a la vez)
+
+Estructura inicial del proyecto
+Fichero	Contiene
+data/moviles.json	El catálogo. Cada móvil tiene nombre (único), precio, pantalla, ram, almacenamiento, bateria, camara y es_5g.
+app/main.py	La aplicación con el catálogo cargado en MOVILES y la ruta / (listado), que lo muestra. La ruta comparador existe pero está vacía.
+app/templates/	Todas las plantillas hechas y maquetadas.
+Normas
+Las sesiones se guardan en el servidor, empleando el sistema de ficheros. (Ignorar posibles mensajes que digan que está obsoleto o deprecated). Si no se cumple, se resta 0,5 al ejercicio.
+No se pueden crear rutas nuevas: solo existen / (listado) y /comparador (comparador). Sí puedes modificarlas.
+No se pueden pasar variables nuevas a las plantillas: solo reciben las que ya reciben en el proyecto descargado o las que se pidan explícitamente en los items evaluables de abajo.
+Items evaluables (Total - 6 puntos)
+Haz que tu aplicación se comporte igual que la demo.
+
+[0,50 puntos] · Formulario de cada tarjeta
+[1,75 puntos] · Añadir y quitar del comparador
+[1 punto] · Gestión de errores al añadir y quitar
+En caso de haber errores, renderizar la plantilla pasando la variable error y código 400.
+[0,75 puntos] · Ventana flotante
+Ventana con los nombres de los móviles del comparador. Solo aparece si hay alguno.
+La maqueta html está comentada en base.html.
+[0,50 puntos] · Texto del botón
+El botón dice Añadir al comparador o Quitar del comparador según el móvil esté o no en el comparador.
+[1 punto] · Página del comparador
+[0,50 puntos] · Vaciar el comparador

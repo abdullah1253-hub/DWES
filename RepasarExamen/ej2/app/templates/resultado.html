@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    {% for respuesta in respuestas %}
+        {{ preguntas[loop.index0].texto }}
+    <p>Tu respuesta fue: {{ respuesta }}</p>
+
+    {% endfor %}
+
+    <form method = "POST" action="{{ url_for('reiniciar') }}">
+        <button type="submit">Volver a Empezar</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tres en raya</title>
+</head>
+<body>
+    {% set tablero = session.get("tablero", [""] * 9) %}
+
+    <form method="post" action="{{ url_for('jugar') }}">
+        <table border="1">
+            {% for fila in range(3) %}
+            <tr>
+                {% for col in range(3) %}
+                    {% set idx = fila * 3 + col %}
+                    <td>
+                        {% if tablero[idx] == "" %}
+                            <button type="submit" name="casilla" value="{{ idx }}">{{ idx }}</button>
+                        {% else %}
+                            {{ tablero[idx] }}
+                        {% endif %}
+                    </td>
+                {% endfor %} 
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
